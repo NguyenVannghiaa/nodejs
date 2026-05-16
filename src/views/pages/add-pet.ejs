@@ -1,0 +1,130 @@
+<%- include('../layouts/header', { title: 'Thêm thú cưng mới' }) %>
+
+<div class="min-h-screen bg-gray-50/50 py-12 px-4 sm:px-6 lg:px-8 flex items-start justify-center">
+    <div class="max-w-2xl w-full bg-white p-8 sm:p-10 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100/50 relative overflow-hidden">
+        
+        <div class="absolute top-0 left-0 -mt-8 -ml-8 w-40 h-40 bg-blue-50 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+
+        <div class="mb-8 text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-50 mb-4 shadow-inner">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+            </div>
+            <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">
+                Thêm thú cưng mới
+            </h2>
+            <p class="mt-2 text-sm text-gray-500">Chào mừng một thành viên mới đến với gia đình của bạn.</p>
+        </div>
+
+        <form action="/add" method="POST" class="space-y-6">
+            
+            <div class="flex flex-col items-center justify-center mb-8">
+                <div class="relative group">
+                    <img id="imagePreview" 
+                         src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                         onerror="this.src='https://cdn-icons-png.flaticon.com/512/616/616408.png'"
+                         alt="Preview" 
+                         class="w-32 h-32 rounded-full object-cover border-4 border-blue-50 shadow-lg transition-transform duration-300 group-hover:scale-105">
+                    
+                    <div class="absolute bottom-0 right-0 bg-blue-600 text-white p-1.5 rounded-full border-4 border-white shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="sm:col-span-1">
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Tên thú cưng</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                        </div>
+                        <input type="text" name="name" required 
+                            class="pl-11 block w-full px-4 py-3.5 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all bg-gray-50/50 focus:bg-white sm:text-sm"
+                            placeholder="Ví dụ: Milu">
+                    </div>
+                </div>
+
+                <div class="sm:col-span-1">
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Loài</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"></path></svg>
+                        </div>
+                        <input type="text" name="species" required
+                            class="pl-11 block w-full px-4 py-3.5 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all bg-gray-50/50 focus:bg-white sm:text-sm"
+                            placeholder="Ví dụ: Mèo Anh lông ngắn">
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Link ảnh thú cưng</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <input type="url" id="imageUrlInput" name="image" 
+                        class="pl-11 block w-full px-4 py-3.5 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all bg-gray-50/50 focus:bg-white sm:text-sm"
+                        placeholder="Dán link ảnh (jpg, png...) để xem trước">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="sm:col-span-1">
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Lịch ăn uống</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 pt-3.5 pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <textarea name="feedingSchedule" rows="2" 
+                            class="pl-11 block w-full px-4 py-3.5 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all bg-gray-50/50 focus:bg-white sm:text-sm"
+                            placeholder="Sáng 7h, Tối 19h"></textarea>
+                    </div>
+                </div>
+
+                <div class="sm:col-span-1">
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Ngày tiêm phòng gần nhất</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <input type="date" name="lastVaccination" 
+                            class="pl-11 block w-full px-4 py-3.5 border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all bg-gray-50/50 focus:bg-white sm:text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-6 border-t border-gray-100 mt-8">
+                <a href="/" class="flex-1 inline-flex justify-center items-center px-4 py-3.5 bg-white border border-gray-300 text-sm font-bold rounded-xl text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all shadow-sm">
+                    <svg class="w-5 h-5 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    Hủy bỏ
+                </a>
+                <button type="submit" class="flex-1 inline-flex justify-center items-center px-4 py-3.5 border border-transparent text-sm font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/20 transition-all shadow-lg shadow-blue-600/30 hover:-translate-y-0.5">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Lưu thú cưng
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Logic tự động hiển thị ảnh khi dán link (giống trang Edit)
+    const imageUrlInput = document.getElementById('imageUrlInput');
+    const imagePreview = document.getElementById('imagePreview');
+    // Lưu lại ảnh mặc định ban đầu
+    const defaultImage = imagePreview.src; 
+
+    imageUrlInput.addEventListener('input', function() {
+        const newUrl = this.value.trim();
+        if(newUrl) {
+            imagePreview.src = newUrl;
+        } else {
+            imagePreview.src = defaultImage;
+        }
+    });
+</script>
+
+<%- include('../layouts/footer') %>

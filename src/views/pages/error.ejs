@@ -1,0 +1,89 @@
+<%- include('../layouts/header', { title: 'Đã có lỗi xảy ra' }) %>
+
+<% 
+    // Logic chọn ảnh và màu sắc tùy theo mã lỗi
+    let errorImage = "https://images.unsplash.com/photo-1537151608804-ea6f2c3d420f?auto=format&fit=crop&w=800&q=80"; // Mặc định: Chó ngơ ngác
+    let gradientText = "from-blue-600 to-indigo-600";
+
+    if (statusCode === 404) {
+        // 404 Not Found: Chó/Mèo đi lạc, ngó nghiêng
+        errorImage = "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80"; 
+        gradientText = "from-orange-500 to-yellow-500";
+    } else if (statusCode === 500) {
+        // 500 Server Error: Mèo ngủ gật hoặc phá cáp
+        errorImage = "https://images.unsplash.com/photo-1513245543132-31f507417b26?auto=format&fit=crop&w=800&q=80";
+        gradientText = "from-red-500 to-rose-600";
+    } else if (statusCode === 403) {
+        // 403 Forbidden: Chó mặt nghiêm túc gác cổng
+        errorImage = "https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?auto=format&fit=crop&w=800&q=80";
+        gradientText = "from-purple-600 to-pink-600";
+    }
+%>
+
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl w-full bg-white rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100/50 overflow-hidden flex flex-col md:flex-row">
+        
+        <div class="w-full md:w-2/5 h-64 md:h-auto relative bg-gray-100">
+            <img src="<%= errorImage %>" 
+                 alt="Error Pet" 
+                 class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/20 to-transparent"></div>
+        </div>
+
+        <div class="w-full md:w-3/5 p-10 sm:p-12 text-center md:text-left flex flex-col justify-center">
+            
+            <div class="mb-6">
+                <h1 class="text-7xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r <%= gradientText %>">
+                    <%= statusCode %>
+                </h1>
+                <h2 class="mt-4 text-2xl font-extrabold text-gray-900"><%= message %></h2>
+            </div>
+
+            <div class="space-y-4 mb-10">
+                <% if (statusCode === 404) { %>
+                    <p class="text-base text-gray-500 leading-relaxed">
+                        Ui cha! Bé thú cưng bạn tìm kiếm có vẻ đã chạy lạc đi đâu mất, hoặc đường dẫn này không còn tồn tại nữa.
+                    </p>
+                <% } else if (statusCode === 500) { %>
+                    <p class="text-base text-gray-500 leading-relaxed">
+                        Hệ thống máy chủ đang bận rộn dọn dẹp "bãi chiến trường" do mấy bé mèo nghịch ngợm gây ra. Bạn vui lòng quay lại sau ít phút nhé!
+                    </p>
+                <% } else if (statusCode === 403) { %>
+                    <p class="text-base text-gray-500 leading-relaxed">
+                        Gâu gâu! Khu vực này là lãnh địa riêng biệt. Bạn cần có quyền truy cập đặc biệt để đi qua cánh cửa này.
+                    </p>
+                <% } else { %>
+                    <p class="text-base text-gray-500 leading-relaxed">
+                        Đã xảy ra một sự cố ngoài ý muốn. Bạn thử tải lại trang hoặc quay lại từ đầu xem sao nhé.
+                    </p>
+                <% } %>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
+                <a href="/" 
+                    class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    Về trang chủ
+                </a>
+                
+                <a href="javascript:history.back()" 
+                    class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 border border-gray-200 text-sm font-bold rounded-xl text-gray-600 bg-white hover:bg-gray-50 hover:text-gray-900 hover:border-gray-300 transition-all duration-200">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    Quay lại
+                </a>
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-gray-100">
+                <p class="text-xs text-gray-400 font-medium">
+                    Mã lỗi: <%= statusCode %> • Phiên bản PetCare 1.0.0
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../layouts/footer') %>
